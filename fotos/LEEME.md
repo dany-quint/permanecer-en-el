@@ -1,9 +1,11 @@
 # Fotos
 
-Pon aquí las fotos con estos nombres exactos (o cambia los nombres en `js/config.js`):
+Las fotos que usa la página se configuran en `js/config.js`:
 
-- `certificado.jpg`: la foto del certificado de Bachiller.
-- `recuerdo-1.jpg`, `recuerdo-2.jpg`, `recuerdo-3.jpg`: una foto para cada recuerdo.
+- `alabanza-1.jpg`, `alabanza-2.jpg`: presentación del 14 de febrero.
+- `adolescentes.jpg`: campamento del Ministerio de Adolescentes.
+- `carrera-1.jpg`, `carrera-2.jpg`: la carrera universitaria.
+- `certificado-adelante.jpg`, `certificado-atras.jpg`: certificado de Bachiller.
+  En el reverso se pixelaron el número de DNI, los números de registro y diploma, el QR y el código de barras.
 
-Consejo: antes de subirlas, redúcelas a unos 1200 px de ancho para que la página cargue rápido en el celular.
-Si una foto no existe, la página muestra una hoja ilustrada en su lugar.
+Para añadir una foto nueva, redúcela a unos 1400 px de ancho y agrégala en `js/config.js`.

@@ -5,28 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Permanecer en Él · Para Adelita</title>
   <meta name="description" content="Un regalo de Navidad: la historia de una semilla que crece permaneciendo en la Vid.">
-  <meta name="theme-color" content="#07122a">
+  <meta name="theme-color" content="#060f24">
   <meta property="og:title" content="Permanecer en Él · Para Adelita">
-  <meta property="og:description" content="Yo soy la vid, vosotros los pámpanos. — Juan 15:5">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='24' cy='38' r='10' fill='%23c0262f'/><circle cx='40' cy='38' r='10' fill='%23f4c542'/><circle cx='32' cy='24' r='10' fill='%23c0262f'/></svg>">
+  <meta property="og:description" content="Yo soy la vid, vosotros los pámpanos. Juan 15:5">
+  <meta property="og:image" content="fotos/alabanza-1.jpg">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='24' cy='38' r='10' fill='%23c8102e'/><circle cx='40' cy='38' r='10' fill='%23f5c84c'/><circle cx='32' cy='24' r='10' fill='%23c8102e'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://www.youtube.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body class="bloqueado">
 
-  <!-- Luz que flota en el fondo -->
   <canvas id="luz" aria-hidden="true"></canvas>
+  <div class="grano" aria-hidden="true"></div>
+  <div class="progreso" aria-hidden="true"><span id="progreso"></span></div>
 
-  <!-- ===================== PORTADA: EL ORIGAMI ===================== -->
+  <!-- ===================== PORTADA · ORIGAMI ===================== -->
   <section id="portada" class="portada" aria-label="Portada">
-    <p class="portada__para">Para Adelita · Navidad 2026</p>
+    <p class="portada__para"><span>Para Adelita</span><i></i><span>Navidad 2026</span></p>
 
     <button class="origami" id="origami" aria-label="Abrir el regalo">
       <span class="origami__base">
         <span class="origami__semilla" aria-hidden="true"></span>
-        <span class="origami__interior">Permanecer<br><em>en Él</em></span>
+        <span class="origami__interior"><b>Permanecer</b><em>en Él</em></span>
       </span>
       <span class="origami__solapa origami__solapa--izq"></span>
       <span class="origami__solapa origami__solapa--der"></span>
@@ -35,146 +38,177 @@
       <span class="origami__sello" aria-hidden="true">A</span>
     </button>
 
-    <p class="portada__pista" id="pista">Toca para desdoblar</p>
+    <p class="portada__pista">Toca para desdoblar <span aria-hidden="true">·</span> sube el volumen</p>
   </section>
 
-  <!-- Vid que crece con el recorrido -->
+  <!-- ===================== VID ===================== -->
   <svg id="vid" class="vid" viewBox="0 0 120 1000" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
     <defs>
       <linearGradient id="tallo" x1="0" y1="1" x2="0" y2="0">
-        <stop offset="0" stop-color="#6b4a2b"/>
+        <stop offset="0" stop-color="#7a5532"/>
         <stop offset=".35" stop-color="#4f7a3a"/>
-        <stop offset="1" stop-color="#8fbf5a"/>
+        <stop offset="1" stop-color="#9ccb63"/>
       </linearGradient>
       <radialGradient id="uvaRoja" cx=".35" cy=".35" r=".7">
-        <stop offset="0" stop-color="#ff6b6b"/>
-        <stop offset=".55" stop-color="#c0262f"/>
-        <stop offset="1" stop-color="#6e0f17"/>
+        <stop offset="0" stop-color="#ff7a7a"/>
+        <stop offset=".55" stop-color="#c8102e"/>
+        <stop offset="1" stop-color="#5e0815"/>
       </radialGradient>
       <radialGradient id="uvaOro" cx=".35" cy=".35" r=".7">
-        <stop offset="0" stop-color="#fff3b8"/>
-        <stop offset=".55" stop-color="#f4c542"/>
-        <stop offset="1" stop-color="#a87a12"/>
+        <stop offset="0" stop-color="#fff5c4"/>
+        <stop offset=".55" stop-color="#f5c84c"/>
+        <stop offset="1" stop-color="#a6780f"/>
       </radialGradient>
       <radialGradient id="brillo" cx=".5" cy=".5" r=".5">
-        <stop offset="0" stop-color="#f4c542" stop-opacity=".9"/>
-        <stop offset="1" stop-color="#f4c542" stop-opacity="0"/>
+        <stop offset="0" stop-color="#f5c84c" stop-opacity=".9"/>
+        <stop offset="1" stop-color="#f5c84c" stop-opacity="0"/>
       </radialGradient>
     </defs>
     <circle class="vid__semilla-luz" cx="60" cy="975" r="26" fill="url(#brillo)"/>
-    <ellipse class="vid__semilla" cx="60" cy="975" rx="7" ry="10" fill="#c9924a"/>
+    <ellipse cx="60" cy="975" rx="7" ry="10" fill="#c9924a"/>
     <path id="tronco" class="vid__tronco" fill="none" stroke="url(#tallo)" stroke-width="5" stroke-linecap="round"
       d="M60 975 C 40 900, 82 840, 60 770 S 36 650, 62 570 S 86 450, 58 370 S 34 250, 60 170 S 74 80, 60 30"/>
     <g id="ramas"></g>
   </svg>
 
-  <!-- Navegación por pliegues -->
-  <nav class="pliegues" id="pliegues" aria-label="Pliegues de la historia"></nav>
+  <nav class="pliegues" id="pliegues" aria-label="Pliegues de la historia">
+    <p class="pliegues__contador" aria-hidden="true"><b id="contador">01</b><span>/ 09</span></p>
+  </nav>
 
-  <!-- Música -->
   <button class="musica" id="musica" hidden aria-pressed="false" aria-label="Reproducir música">
-    <span class="musica__ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="musica__disco" aria-hidden="true"><span class="musica__ondas"><i></i><i></i><i></i><i></i></span></span>
     <span class="musica__texto"><strong>Nada nos separa</strong><small>Canvas House Worship</small></span>
   </button>
-  <div id="yt" class="yt" aria-hidden="true"></div>
+  <div class="yt" aria-hidden="true"><div id="yt"></div></div>
 
   <main id="historia">
 
-    <!-- I. LA SEMILLA -->
-    <section class="capitulo" data-titulo="La semilla" id="semilla">
+    <!-- 01 · LA SEMILLA -->
+    <section class="capitulo capitulo--hero" data-titulo="La semilla" id="semilla">
+      <span class="numeral-gigante" aria-hidden="true">01</span>
       <div class="capitulo__contenido">
-        <p class="numeral">Pliegue I</p>
-        <h1 class="titulo">Todo empieza<br><em>pequeño</em></h1>
-        <p class="texto revelar">Adelita: esta página acompaña al origami que tienes en tus manos. Cada pliegue que abres cuenta una parte de la historia, y aquí la historia sigue creciendo mientras bajas.</p>
-        <p class="texto revelar">Es la historia de una semilla. No hace ruido. Nadie la ve trabajar bajo la tierra. Pero tiene vida adentro, porque Alguien la sembró con un propósito.</p>
-        <p class="texto texto--suave revelar">Desliza despacio. Mira cómo crece la vid a tu lado.</p>
-        <div class="desliza" aria-hidden="true"><span></span></div>
+        <p class="etiqueta"><span>01</span> La semilla</p>
+        <h1 class="titular titular--hero">
+          <span class="lm"><span>Permanecer</span></span>
+          <span class="lm"><em>en Él</em></span>
+        </h1>
+        <p class="lead revelar">Adelita: esta página acompaña al origami que tienes en tus manos. Cada pliegue que abres cuenta una parte de la historia, y aquí sigue creciendo mientras bajas.</p>
+        <p class="texto revelar">Es la historia de una semilla. No hace ruido y nadie la ve trabajar bajo la tierra. Pero tiene vida adentro, porque Alguien la sembró con un propósito.</p>
+        <div class="desliza revelar" aria-hidden="true"><span class="desliza__linea"></span>Desliza despacio y mira crecer la vid</div>
       </div>
     </section>
 
-    <!-- II. EL DESIERTO -->
+    <!-- 02 · EL DESIERTO -->
     <section class="capitulo" data-titulo="El desierto" id="desierto">
+      <span class="numeral-gigante" aria-hidden="true">02</span>
       <div class="capitulo__contenido">
-        <p class="numeral">Pliegue II</p>
-        <h2 class="titulo">Donde Él habla<br><em>al corazón</em></h2>
+        <p class="etiqueta"><span>02</span> El desierto</p>
+        <h2 class="titular">
+          <span class="lm"><span>Donde Él habla</span></span>
+          <span class="lm"><em>al corazón</em></span>
+        </h2>
         <blockquote class="versiculo">
           <p class="palabras">Pero he aquí que yo la atraeré y la llevaré al desierto, y hablaré a su corazón.</p>
           <cite>Oseas 2:14</cite>
         </blockquote>
         <p class="texto revelar">Las raíces no crecen cuando todo es fácil. Crecen cuando la tierra está seca y tienen que ir más hondo a buscar el agua.</p>
-        <p class="texto revelar">Dios no te lleva al desierto para dejarte sola. Te lleva ahí para que el ruido se apague y puedas escuchar Su voz. Ahí, en lo escondido, se forman las raíces que después sostienen todo el fruto.</p>
+        <p class="texto revelar">Dios no te lleva al desierto para dejarte sola. Te lleva ahí para que el ruido se apague y puedas escuchar Su voz. En lo escondido se forman las raíces que después sostienen todo el fruto.</p>
       </div>
     </section>
 
-    <!-- III. LA VID -->
+    <!-- 03 · LA VID -->
     <section class="capitulo capitulo--centro" data-titulo="La vid" id="vid-cap">
+      <span class="numeral-gigante" aria-hidden="true">03</span>
       <div class="capitulo__contenido">
-        <p class="numeral">Pliegue III</p>
-        <h2 class="titulo">Yo soy la vid,<br><em>vosotros los pámpanos</em></h2>
+        <p class="etiqueta"><span>03</span> La vid</p>
+        <h2 class="titular">
+          <span class="lm"><span>Yo soy la vid,</span></span>
+          <span class="lm"><em>vosotros los pámpanos</em></span>
+        </h2>
         <blockquote class="versiculo versiculo--grande">
           <p class="palabras">Permaneced en mí, y yo en vosotros. Como el pámpano no puede llevar fruto por sí mismo, si no permanece en la vid, así tampoco vosotros, si no permanecéis en mí.</p>
           <cite>Juan 15:4</cite>
         </blockquote>
-        <p class="texto revelar">Un pámpano no se esfuerza por dar uvas. No aprieta los dientes ni se preocupa por el resultado. Solo hace una cosa: <strong>permanece unido</strong>. La savia hace el resto.</p>
+        <p class="texto revelar">Un pámpano no se esfuerza por dar uvas. No aprieta los dientes ni se angustia por el resultado. Solo hace una cosa: <strong>permanece unido</strong>. La savia hace el resto.</p>
         <div class="contraste revelar">
-          <div class="contraste__lado contraste__lado--sin">
-            <span class="contraste__icono" aria-hidden="true">
-              <svg viewBox="0 0 48 48"><path d="M10 38 C 20 30, 26 22, 36 10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 5"/></svg>
-            </span>
+          <div class="contraste__lado">
+            <svg class="contraste__icono" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38 C 20 30, 26 22, 36 10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 5"/></svg>
             <p>Separados de Él</p>
             <strong>nada podemos hacer</strong>
           </div>
           <div class="contraste__lado contraste__lado--con">
-            <span class="contraste__icono" aria-hidden="true">
-              <svg viewBox="0 0 48 48"><path d="M10 38 C 20 30, 26 22, 36 10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="30" cy="26" r="4" fill="#c0262f"/><circle cx="36" cy="30" r="4" fill="#f4c542"/><circle cx="31" cy="34" r="4" fill="#c0262f"/></svg>
-            </span>
+            <svg class="contraste__icono" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 38 C 20 30, 26 22, 36 10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="30" cy="26" r="4" fill="#c8102e"/><circle cx="36" cy="30" r="4" fill="#f5c84c"/><circle cx="31" cy="34" r="4" fill="#c8102e"/></svg>
             <p>Unidos a Él</p>
             <strong>llevamos mucho fruto</strong>
           </div>
         </div>
-        <p class="referencia revelar">Juan 15:5</p>
+        <p class="cita-suelta revelar">Juan 15:5</p>
       </div>
     </section>
 
-    <!-- IV. RECUERDOS -->
-    <section class="capitulo" data-titulo="Lo que Él hizo crecer" id="recuerdos">
-      <div class="capitulo__contenido capitulo__contenido--ancho">
-        <p class="numeral">Pliegue IV</p>
-        <h2 class="titulo">Lo que Él ha hecho<br><em>crecer en ti</em></h2>
-        <p class="texto revelar">He tenido el regalo de ver algunos de tus brotes de cerca. Estos son momentos en los que vi a Dios trabajando en tu vida, y en los que nuestra amistad se volvió un lugar donde Él nos acercó más a Sí mismo.</p>
-        <ol class="linea" id="linea"></ol>
+    <!-- 04 · RECUERDOS -->
+    <section class="capitulo capitulo--ancho" data-titulo="Lo que Él hizo crecer" id="recuerdos">
+      <span class="numeral-gigante" aria-hidden="true">04</span>
+      <div class="capitulo__contenido">
+        <p class="etiqueta"><span>04</span> Lo que Él hizo crecer</p>
+        <h2 class="titular">
+          <span class="lm"><span>Brotes que</span></span>
+          <span class="lm"><em>vi de cerca</em></span>
+        </h2>
+        <p class="lead revelar">He tenido el regalo de ver algunos de tus brotes. Son momentos en los que vi a Dios trabajando en tu vida, y en los que nuestra amistad se volvió un lugar donde Él nos acercó más a Sí mismo.</p>
+        <div class="recuerdos" id="lista-recuerdos"></div>
       </div>
     </section>
 
-    <!-- V. FRUTO: BACHILLER -->
-    <section class="capitulo" data-titulo="Fruto" id="fruto">
-      <div class="capitulo__contenido capitulo__contenido--ancho">
-        <p class="numeral">Pliegue V</p>
-        <h2 class="titulo">Y el fruto<br><em>se deja ver</em></h2>
+    <!-- 05 · FRUTO -->
+    <section class="capitulo capitulo--ancho" data-titulo="Fruto" id="fruto">
+      <span class="numeral-gigante" aria-hidden="true">05</span>
+      <div class="capitulo__contenido">
+        <p class="etiqueta"><span>05</span> Fruto</p>
+        <h2 class="titular">
+          <span class="lm"><span>Y el fruto</span></span>
+          <span class="lm"><em>se deja ver</em></span>
+        </h2>
+
         <div class="logro">
-          <figure class="marco revelar">
-            <div class="marco__esquinas" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-            <img id="certificado" alt="Certificado de Bachiller en Ingeniería Química Ambiental de Adelita" loading="lazy">
-            <div class="marco__vacio" aria-hidden="true">
-              <svg viewBox="0 0 64 64"><path d="M32 6 l6 14 15 1 -11 10 4 15 -14 -8 -14 8 4 -15 -11 -10 15 -1z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-              <span>Aquí va la foto de tu certificado</span>
+          <div class="cert-zona revelar">
+            <button class="cert" id="cert" aria-pressed="false" aria-label="Voltear el certificado">
+              <span class="cert__cara cert__cara--frente"><img id="cert-adelante" alt="Certificado de Bachiller de Adelita, parte delantera" loading="lazy"></span>
+              <span class="cert__cara cert__cara--dorso"><img id="cert-atras" alt="Certificado de Bachiller de Adelita, reverso" loading="lazy"></span>
+            </button>
+            <div class="cert__control">
+              <button class="chip activo" data-lado="frente" type="button">Adelante</button>
+              <button class="chip" data-lado="dorso" type="button">Atrás</button>
+              <span class="cert__pista">o toca el certificado</span>
             </div>
-          </figure>
+          </div>
+
           <div class="logro__texto">
-            <p class="sello-texto revelar">Bachiller en</p>
-            <h3 class="logro__carrera revelar">Ingeniería Química Ambiental</h3>
+            <p class="etiqueta-mini revelar">Bachiller en</p>
+            <h3 class="logro__carrera revelar">Ingeniería Química <em>Ambiental</em></h3>
             <p class="logro__uni revelar">Universidad Nacional del Centro del Perú · Huancayo</p>
-            <p class="texto revelar">Detrás de este papel hay madrugadas, laboratorios, informes, cansancio y oración. No es solo un título: es fruto de alguien que aprendió a depender de Dios en cada ciclo.</p>
-            <blockquote class="versiculo versiculo--pequeno">
-              <p class="palabras">En esto es glorificado mi Padre, en que llevéis mucho fruto.</p>
-              <cite>Juan 15:8</cite>
-            </blockquote>
+
+            <div class="lados">
+              <article class="lado activo revelar" data-lado="frente">
+                <p class="lado__titulo">Adelante · <em>Su fidelidad</em></p>
+                <p class="lado__verso">“Nuevas son cada mañana; grande es tu fidelidad.”</p>
+                <p class="lado__cita">Lamentaciones 3:23</p>
+                <p class="lado__texto">Cada ciclo, cada examen y cada madrugada, Él fue fiel. Este papel lleva tu nombre, pero cuenta Su fidelidad.</p>
+              </article>
+              <article class="lado revelar" data-lado="dorso">
+                <p class="lado__titulo">Atrás · <em>Su gracia y tu esfuerzo</em></p>
+                <p class="lado__verso">“Su gracia no ha sido en vano para conmigo, antes he trabajado más… pero no yo, sino la gracia de Dios conmigo.”</p>
+                <p class="lado__cita">1 Corintios 15:10</p>
+                <p class="lado__texto">Detrás del título hay trabajo, perseverancia y lágrimas. Tu esfuerzo fue real, y la gracia que lo sostuvo, aún más.</p>
+              </article>
+            </div>
+
             <div class="siguiente revelar">
               <span class="siguiente__brote" aria-hidden="true"></span>
               <div>
-                <p class="siguiente__etiqueta">El próximo fruto</p>
+                <p class="etiqueta-mini">El próximo fruto</p>
                 <p>Tu tesis ya está lista y espera su fecha de sustentación. Lo que Dios empezó en ti, Él lo va a terminar.</p>
-                <p class="referencia">Filipenses 1:6</p>
+                <p class="lado__cita">Filipenses 1:6</p>
               </div>
             </div>
           </div>
@@ -182,37 +216,45 @@
       </div>
     </section>
 
-    <!-- VI. AMAR COMO ÉL -->
+    <!-- 06 · AMAR COMO ÉL -->
     <section class="capitulo capitulo--centro" data-titulo="Amar como Él" id="amar">
+      <span class="numeral-gigante" aria-hidden="true">06</span>
       <div class="capitulo__contenido">
-        <p class="numeral">Pliegue VI</p>
-        <h2 class="titulo">Amar como<br><em>Él ama</em></h2>
+        <p class="etiqueta"><span>06</span> Amar como Él</p>
+        <h2 class="titular">
+          <span class="lm"><span>Amar como</span></span>
+          <span class="lm"><em>Él ama</em></span>
+        </h2>
         <blockquote class="versiculo versiculo--grande">
           <p class="palabras">Este es mi mandamiento: Que os améis unos a otros, como yo os he amado.</p>
           <cite>Juan 15:12</cite>
         </blockquote>
         <p class="texto revelar">En esta temporada, el Señor te está enseñando algo que solo se aprende permaneciendo en Él: a mirar a los demás con Sus ojos.</p>
-        <div class="mirada revelar" id="mirada">
-          <button class="mirada__boton" aria-pressed="false">
-            <span class="mirada__cara mirada__cara--antes">Así los vemos<br><small>cansancio, errores, lo difícil</small></span>
-            <span class="mirada__cara mirada__cara--despues">Así los ve Él<br><small>amados, valiosos, por quienes dio Su vida</small></span>
+        <div class="mirada revelar">
+          <button class="mirada__boton" id="mirada" aria-pressed="false">
+            <span class="mirada__cara mirada__cara--antes"><b>Así los vemos</b><small>cansancio, errores, lo difícil</small></span>
+            <span class="mirada__cara mirada__cara--despues"><b>Así los ve <em>Él</em></b><small>amados, valiosos, por quienes dio Su vida</small></span>
           </button>
           <p class="mirada__pista">Toca para cambiar la mirada</p>
         </div>
-        <p class="texto revelar">El amor de Cristo no nace de nosotros. Es la savia de la Vid corriendo por el pámpano. Por eso, mientras más permaneces en Él, más fácil es amar a quienes Él pone en tu camino.</p>
+        <p class="texto revelar">El amor de Cristo no nace de nosotros: es la savia de la Vid corriendo por el pámpano. Mientras más permaneces en Él, más fácil es amar a quienes Él pone en tu camino.</p>
       </div>
     </section>
 
-    <!-- VII. AMISTAD -->
+    <!-- 07 · AMIGOS -->
     <section class="capitulo" data-titulo="Amigos" id="amistad">
+      <span class="numeral-gigante" aria-hidden="true">07</span>
       <div class="capitulo__contenido">
-        <p class="numeral">Pliegue VII</p>
-        <h2 class="titulo">Ha de mostrarse<br><em>amigo</em></h2>
+        <p class="etiqueta"><span>07</span> Amigos</p>
+        <h2 class="titular">
+          <span class="lm"><span>Ha de mostrarse</span></span>
+          <span class="lm"><em>amigo</em></span>
+        </h2>
         <blockquote class="versiculo">
           <p class="palabras">El hombre que tiene amigos ha de mostrarse amigo; y amigo hay más unido que un hermano.</p>
           <cite>Proverbios 18:24</cite>
         </blockquote>
-        <p class="texto revelar">Dios nos está enseñando a ser amigos de verdad: amigos que se bendicen el uno al otro, y que juntos bendicen la vida de los demás. Una amistad que, en cada decisión, refleje a Cristo.</p>
+        <p class="texto revelar">Dios nos está enseñando a ser amigos de verdad: amigos que se bendicen el uno al otro y que juntos bendicen la vida de los demás. Una amistad que, en cada decisión, refleje a Cristo.</p>
         <p class="texto revelar">Y eso solo es posible porque primero Él nos llamó amigos a nosotros.</p>
         <blockquote class="versiculo versiculo--pequeno">
           <p class="palabras">Os he llamado amigos, porque todas las cosas que oí de mi Padre, os las he dado a conocer.</p>
@@ -222,30 +264,34 @@
         <button class="nota revelar" id="nota" aria-expanded="false">
           <span class="nota__frente">
             <span class="nota__doblez" aria-hidden="true"></span>
-            Una notita de <strong>Conci</strong>
-            <small>(tócala)</small>
+            <span>Una notita de <strong>Conci</strong></span>
+            <small>tócala</small>
           </span>
           <span class="nota__dorso">
             Conciencia oficial por unas tres semanas.<br>
-            Amistad en Cristo: sin fecha de vencimiento.<br>
+            Amistad en Cristo: sin fecha de vencimiento.
             <em>Gracias por dejar que Dios use nuestra amistad para acercarnos más a Él.</em>
           </span>
         </button>
       </div>
     </section>
 
-    <!-- VIII. PLENITUD -->
+    <!-- 08 · PLENITUD -->
     <section class="capitulo capitulo--centro" data-titulo="Plenitud" id="plenitud">
+      <span class="numeral-gigante" aria-hidden="true">08</span>
       <div class="capitulo__contenido">
-        <p class="numeral">Pliegue VIII</p>
-        <h2 class="titulo">Completa<br><em>en Él</em></h2>
+        <p class="etiqueta"><span>08</span> Plenitud</p>
+        <h2 class="titular">
+          <span class="lm"><span>Completa</span></span>
+          <span class="lm"><em>en Él</em></span>
+        </h2>
         <blockquote class="versiculo versiculo--grande">
           <p class="palabras">Porque en él habita corporalmente toda la plenitud de la Deidad, y vosotros estáis completos en él.</p>
           <cite>Colosenses 2:9-10</cite>
         </blockquote>
-        <p class="texto revelar">No te falta nada para ser amada por Dios. Ya estás completa en Cristo. Y desde ese lugar, no desde la necesidad, es que creces:</p>
+        <p class="texto revelar">No te falta nada para ser amada por Dios: ya estás completa en Cristo. Y desde ese lugar, no desde la necesidad, es que creces.</p>
         <div class="estatura revelar" aria-hidden="true">
-          <span style="--h:18%"></span><span style="--h:32%"></span><span style="--h:48%"></span><span style="--h:66%"></span><span style="--h:84%"></span><span class="estatura__luz" style="--h:100%"></span>
+          <span style="--h:.18"></span><span style="--h:.32"></span><span style="--h:.48"></span><span style="--h:.66"></span><span style="--h:.84"></span><span class="estatura__luz" style="--h:1"></span>
         </div>
         <blockquote class="versiculo versiculo--pequeno">
           <p class="palabras">hasta que todos lleguemos a la unidad de la fe y del conocimiento del Hijo de Dios, a la medida de la estatura de la plenitud de Cristo.</p>
@@ -254,19 +300,23 @@
       </div>
     </section>
 
-    <!-- IX. NAVIDAD -->
+    <!-- 09 · NAVIDAD -->
     <section class="capitulo capitulo--centro capitulo--final" data-titulo="Nada nos separa" id="navidad">
+      <span class="numeral-gigante" aria-hidden="true">09</span>
       <div class="capitulo__contenido">
-        <p class="numeral">Pliegue IX</p>
         <div class="estrella" aria-hidden="true">
-          <svg viewBox="0 0 100 100"><path d="M50 2 L56 44 L98 50 L56 56 L50 98 L44 56 L2 50 L44 44 Z" fill="#f4c542"/></svg>
+          <svg viewBox="0 0 100 100"><path d="M50 2 L56 44 L98 50 L56 56 L50 98 L44 56 L2 50 L44 44 Z" fill="#f5c84c"/></svg>
         </div>
-        <h2 class="titulo">Por eso<br><em>la Navidad</em></h2>
+        <p class="etiqueta"><span>09</span> Nada nos separa</p>
+        <h2 class="titular">
+          <span class="lm"><span>Por eso</span></span>
+          <span class="lm"><em>la Navidad</em></span>
+        </h2>
         <blockquote class="versiculo">
           <p class="palabras">Y aquel Verbo fue hecho carne, y habitó entre nosotros.</p>
           <cite>Juan 1:14</cite>
         </blockquote>
-        <p class="texto revelar">Antes de pedirnos que permaneciéramos en Él, Dios decidió permanecer con nosotros. Bajó, se hizo pequeño como una semilla, y nació en un pesebre.</p>
+        <p class="texto revelar">Antes de pedirnos que permaneciéramos en Él, Dios decidió permanecer con nosotros. Bajó, se hizo pequeño como una semilla y nació en un pesebre.</p>
         <p class="texto revelar">Esa es la raíz de todo: no permanecemos para que Él nos ame. Permanecemos <strong>porque ya nos amó primero</strong>.</p>
         <blockquote class="versiculo">
           <p class="palabras">ni lo alto, ni lo profundo, ni ninguna otra cosa creada nos podrá separar del amor de Dios, que es en Cristo Jesús Señor nuestro.</p>
@@ -274,16 +324,17 @@
         </blockquote>
         <div class="despedida revelar">
           <p class="despedida__saludo">¡Feliz Navidad, <em>Adelita</em>!</p>
-          <p class="texto">Que este nuevo año sigas creciendo, sigas dando fruto, y sobre todo, sigas permaneciendo en Él.</p>
-          <p class="despedida__firma">Con cariño,<br><span id="firma"></span></p>
+          <p class="texto">Que este nuevo año sigas creciendo, sigas dando fruto y, sobre todo, sigas permaneciendo en Él.</p>
+          <p class="despedida__firma">Con cariño,<span id="firma"></span></p>
         </div>
-        <button class="volver revelar" id="volver">Volver a la semilla ↑</button>
+        <button class="volver revelar" id="volver" type="button">Volver a la semilla</button>
       </div>
     </section>
 
   </main>
 
-  <script src="js/config.js"></script>
-  <script src="js/app.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/app.js" defer></script>
 </body>
 </html>
